@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Convite 15 Anos</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: 'Arial', sans-serif;
+  overflow: hidden;
+}
+
+/* Tela do vídeo */
+#videoScreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: opacity 1.5s ease;
+}
+
+#videoScreen.fadeOut {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Vídeo */
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Página interativa */
+#invitePage {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #e6c6ff, #fdf1ff);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+#invitePage.show {
+  opacity: 1;
+}
+
+h1 {
+  font-size: 3em;
+  color: #7a2cbf;
+}
+
+p {
+  font-size: 1.5em;
+  max-width: 600px;
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TELA DO VÍDEO -->
+<div id="videoScreen">
+  <video id="introVideo" autoplay muted playsinline>
+    <source src="video.mp4" type="video/mp4">
+    Seu navegador não suporta vídeo.
+  </video>
+</div>
+
+<!-- PÁGINA DO CONVITE -->
+<div id="invitePage">
+  <h1>Júlia faz 15 anos! 💜</h1>
+  <p>
+    Você é nosso convidado especial para celebrar esse momento inesquecível!  
+    <br><br>
+    📅 Data: 10 de Agosto  
+    <br>
+    📍 Local: Salão de Festas Estrela
+  </p>
+</div>
+
+<script>
+const video = document.getElementById("introVideo");
+const videoScreen = document.getElementById("videoScreen");
+const invitePage = document.getElementById("invitePage");
+
+// Quando o vídeo terminar
+video.addEventListener("ended", () => {
+  videoScreen.classList.add("fadeOut");
+  invitePage.classList.add("show");
+});
+</script>
+
+</body>
+</html>
